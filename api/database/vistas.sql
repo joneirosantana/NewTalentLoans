@@ -104,6 +104,19 @@ JOIN Departamento d ON d.Departamento_ID=e.Departamento_ID
 WHERE r.Rol_Nombre=N'Pendiente';
 GO
 
+CREATE OR ALTER VIEW vw_EmpleadosActivos AS
+SELECT e.Empleado_ID, e.Empleado_Nombre, e.Empleado_Apellido,
+       e.Empleado_Cedula, e.Empleado_Cargo, e.Empleado_Estado,
+       e.Empleado_FechaIngreso, e.Empresa_ID, a.Acceso_ID,
+       a.Acceso_Correo, a.Acceso_Activo, r.Rol_Nombre,
+       d.Departamento_Nombre
+FROM Empleado e
+JOIN Acceso a ON a.Acceso_ID=e.Acceso_ID
+JOIN Rol r ON r.Rol_ID=a.Rol_ID
+JOIN Departamento d ON d.Departamento_ID=e.Departamento_ID
+WHERE r.Rol_Nombre<>N'Pendiente';
+GO
+
 CREATE OR ALTER VIEW vw_SolicitudesDetalle AS
 SELECT s.Solicitud_ID, s.Cliente_ID, c.Cliente_Nombre, c.Cliente_Apellido,
        c.Cliente_Sueldo, c.Empresa_ID, s.TipoPrestamo_ID, tp.TipoPrestamo_Nombre,

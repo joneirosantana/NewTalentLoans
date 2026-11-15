@@ -76,12 +76,12 @@ final class LoanService
                 LEFT JOIN vw_PrestamosResumen p ON p.Solicitud_ID=s.Solicitud_ID
                 LEFT JOIN vw_CuotasDetalle c ON c.Prestamo_ID=p.Prestamo_ID WHERE cl.Cliente_ID=?");
             $q->execute([$userId]);
-            return $q->fetch() ?: [];
+            return $q->fetch() ?: ['PrestamosActivos' => 0, 'SolicitudesPendientes' => 0, 'deuda' => 0, 'mora' => 0];
         }
         if (ApiSupport::companyId() !== null) {
             $q = $db->prepare('SELECT TOP 1 PrestamosActivos, SolicitudesPendientes, Deuda AS deuda, Mora AS mora FROM vw_DashboardEmpresa WHERE Empresa_ID=?');
             $q->execute([ApiSupport::companyId()]);
-            return $q->fetch() ?: [];
+            return $q->fetch() ?: ['PrestamosActivos' => 0, 'SolicitudesPendientes' => 0, 'deuda' => 0, 'mora' => 0];
         }
         $stats = $db->query('SELECT PrestamosActivos AS prestamosActivos, SolicitudesPendientes AS solicitudesPendientes, Deuda AS deuda, Mora AS mora FROM vw_DashboardGlobal')->fetch();
         return $stats ?: [];
@@ -111,11 +111,16 @@ final class LoanService
 
         if (!ApiSupport::staff()) {
             $sql .= ' WHERE Cliente_ID = ?';
+        } elseif (!ApiSupport::admin() && ApiSupport::companyId() !== null) {
+            $sql .= ' WHERE Empresa_ID = ?';
         }
-        $sql .= ' ORDER BY s.Solicitud_Fecha DESC';
+        $sql .= ' ORDER BY Solicitud_Fecha DESC';
 
         $query = $db->prepare($sql);
-        $query->execute(ApiSupport::staff() ? [] : [$clientId]);
+        $parameters = !ApiSupport::staff()
+            ? [$clientId]
+            : (!ApiSupport::admin() && ApiSupport::companyId() !== null ? [ApiSupport::companyId()] : []);
+        $query->execute($parameters);
         return $query->fetchAll();
     }
 }

@@ -18,6 +18,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var botonGuardar = document.getElementById('guardar');
     var registroActual = null;
     var tiposPrestamo = [];
+    var puedeResolver = false;
+    var permisoResolver = NTLApi.fetch('/?recurso=identidad').then(function (respuesta) { return respuesta.json(); }).then(function (identidad) {
+        var rol = identidad.usuario && identidad.usuario.rol;
+        puedeResolver = ['Administrador', 'Solicitudes', 'Gerente'].indexOf(rol) >= 0;
+    }).catch(function () { puedeResolver = false; });
 
     var recursoInicial = new URLSearchParams(window.location.search).get('recurso');
     if (recursoInicial && definiciones[recursoInicial]) selector.value = recursoInicial;
@@ -81,6 +86,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (selector.value === 'solicitudes') {
             if (String(registro.Solicitud_Estado || '').toLowerCase() !== 'pendiente') {
                 celda.textContent = 'Solicitud revisada';
+            } else if (!puedeResolver) {
+                celda.textContent = 'Sin permiso para aprobar';
             } else {
                 var selectorTipo = document.createElement('select');
                 selectorTipo.className = 'tipo-aprobacion';
@@ -160,6 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function cargarRegistros() {
         estado.textContent = 'Cargando registros...';
         try {
+            if (selector.value === 'solicitudes') await permisoResolver;
             if (selector.value === 'solicitudes') await cargarTiposPrestamo();
             var respuesta = await pedir('http://api.newtalentloans.local/?recurso=' + encodeURIComponent(selector.value));
             estado.textContent = '';
