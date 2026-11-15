@@ -18,15 +18,15 @@ final class CompanyService
                 'Direccion_Numero' => ApiSupport::text($data, 'numero', 20, false) ?: null,
                 'Direccion_Sector' => ApiSupport::text($data, 'sector', 100, false) ?: null,
             ]);
-            $q = $db->prepare('INSERT INTO Empresa(Direccion_ID,Empresa_Nombre,Empresa_RNC,Empresa_Correo,Empresa_Telefono) VALUES(?,?,?,?,?)');
+            $q = $db->prepare('INSERT INTO Empresa(Direccion_ID,Empresa_Nombre,Empresa_RNC,Empresa_Correo,Empresa_Telefono) OUTPUT INSERTED.Empresa_ID VALUES(?,?,?,?,?)');
             $q->execute([$addressId, ApiSupport::text($data, 'empresaNombre', 180), ApiSupport::text($data, 'rnc', 30), strtolower(ApiSupport::text($data, 'empresaCorreo', 254)), ApiSupport::text($data, 'empresaTelefono', 30, false) ?: null]);
-            $companyId = (int)$db->query('SELECT SCOPE_IDENTITY()')->fetchColumn();
+            $companyId = (int)$q->fetchColumn();
             $q = $db->prepare("INSERT INTO PuntoPago(Empresa_ID,PuntoPago_Nombre,PuntoPago_Direccion,PuntoPago_Horario,PuntoPago_Telefono) VALUES(?,?,?,?,?)");
             $q->execute([$companyId, 'Oficina principal', trim((string)$data['calle']), 'Definido por la empresa', $data['empresaTelefono'] ?? null]);
             $roleId = (int)$db->query("SELECT Rol_ID FROM Rol WHERE Rol_Nombre=N'RRHH'")->fetchColumn();
-            $q = $db->prepare('INSERT INTO Acceso(Rol_ID,Empresa_ID,Acceso_Correo,Acceso_ContrasenaHash) VALUES(?,?,?,?)');
+            $q = $db->prepare('INSERT INTO Acceso(Rol_ID,Empresa_ID,Acceso_Correo,Acceso_ContrasenaHash) OUTPUT INSERTED.Acceso_ID VALUES(?,?,?,?)');
             $q->execute([$roleId, $companyId, $email, password_hash($password, PASSWORD_DEFAULT)]);
-            $accessId = (int)$db->query('SELECT SCOPE_IDENTITY()')->fetchColumn();
+            $accessId = (int)$q->fetchColumn();
             $deptId = (int)$db->query("SELECT Departamento_ID FROM Departamento WHERE Departamento_Nombre=N'Recursos Humanos'")->fetchColumn();
             $q = $db->prepare("INSERT INTO Empleado(Direccion_ID,Acceso_ID,Departamento_ID,Empresa_ID,Empleado_Nombre,Empleado_Apellido,Empleado_Cedula,Empleado_Cargo,Empleado_Estado) VALUES(?,?,?,?,?,?,?,N'Encargado de personal',N'Activo')");
             $q->execute([$addressId, $accessId, $deptId, $companyId, ApiSupport::text($data, 'rrhhNombre', 100), ApiSupport::text($data, 'rrhhApellido', 100), ApiSupport::text($data, 'rrhhCedula', 30)]);

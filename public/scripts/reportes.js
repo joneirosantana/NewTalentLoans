@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ENDPOINTS = {
         estadisticas: `${API_URL}/?recurso=reportes`,  // GET - Tasa y ganancia
-        exportar:     (tipo, formato) => `${API_URL}/?recurso=reportes?tipo=${tipo}&formato=${formato}`  // GET - Exportar
+        exportar:     (tipo, formato) => `${API_URL}/?recurso=reportes&tipo=${encodeURIComponent(tipo)}&formato=${encodeURIComponent(formato)}`  // GET - Exportar
     };
 
     // 👇 Cambia a FALSE cuando tengas tu backend listo
@@ -42,16 +42,35 @@ document.addEventListener('DOMContentLoaded', () => {
     let formatoSeleccionado = 'pdf';
     let accionModalActual = null;
 
+    const menusPorRol = {
+        Administrador: [['Inicio', 'panel-servicios.html', 'home-outline'], ['Panel Principal', 'panel-principal.html', 'desktop-outline'], ['Clientes', 'clientes.html', 'people-outline'], ['Solicitudes', 'gestion-creditos.html?recurso=solicitudes', 'document-text-outline'], ['Préstamos', 'prestamos.html', 'cash-outline'], ['Pagos', 'pagos.html', 'card-outline'], ['Reportes', 'reportes.html', 'bar-chart-outline'], ['Configuración', 'configuracion.html', 'settings-outline']],
+        RRHH: [['Panel', 'empleados.html', 'desktop-outline'], ['Personal', 'empleados-lista.html', 'people-outline'], ['Pendientes', 'empleados-pendientes.html', 'person-add-outline'], ['Clientes', 'clientes.html', 'people-outline'], ['Solicitudes', 'gestion-creditos.html?recurso=solicitudes', 'document-text-outline']],
+        Contable: [['Panel', 'empleados.html', 'desktop-outline'], ['Pagos', 'pagos.html', 'card-outline'], ['Préstamos', 'prestamos.html', 'cash-outline'], ['Reportes', 'reportes.html', 'bar-chart-outline']],
+        Solicitudes: [['Panel', 'empleados.html', 'desktop-outline'], ['Solicitudes', 'gestion-creditos.html?recurso=solicitudes', 'document-text-outline'], ['Préstamos', 'prestamos.html', 'cash-outline']],
+        Gerente: [['Panel', 'empleados.html', 'desktop-outline'], ['Empleados', 'empleados-lista.html', 'people-outline'], ['Reportes', 'reportes.html', 'bar-chart-outline'], ['Clientes', 'clientes.html', 'business-outline']]
+    };
+
+    async function cargarMenuPorRol() {
+        const menu = document.getElementById('reportesMenu');
+        if (!menu) return;
+        try {
+            const respuesta = await NTLApi.fetch('/?recurso=identidad');
+            const identidad = await respuesta.json();
+            const rol = identidad.usuario && identidad.usuario.rol;
+            const enlaces = menusPorRol[rol] || [];
+            menu.innerHTML = enlaces.map(([texto, href, icono]) => `<li${href === 'reportes.html' ? ' class="active"' : ''}><a href="${href}"><ion-icon name="${icono}"></ion-icon><span>${texto}</span></a></li>`).join('');
+            const usuario = identidad.usuario || {};
+            const nombre = [usuario.nombre, usuario.apellido].filter(Boolean).join(' ');
+            document.querySelectorAll('.user-name, .logged-user').forEach(el => { if (nombre) el.textContent = nombre; });
+        } catch (_) {
+            menu.innerHTML = '<li class="active"><a href="reportes.html"><ion-icon name="bar-chart-outline"></ion-icon><span>Reportes</span></a></li>';
+        }
+    }
+
     // ==========================================================
     // 🧭 SIDEBAR
     // ==========================================================
-    const menuToggle = document.querySelector('.menu-toggle');
     const sidebar = document.querySelector('.sidebar');
-    if (menuToggle && sidebar) {
-        menuToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
-        });
-    }
 
     // Nombre del usuario logueado
     const usuarioGuardado = localStorage.getItem('usuario');
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 5. INICIALIZAR
     // =========================================
+    cargarMenuPorRol();
     cargarEstadisticas();
 
     // =========================================

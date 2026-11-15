@@ -28,7 +28,7 @@ function lib_is_staff(): bool
 
 function lib_require_user(): int
 {
-    if (empty($_SESSION['cliente_id']) && empty($_SESSION['empleado_id']) && empty($_SESSION['admin'])) {
+    if (empty($_SESSION['acceso_id']) && empty($_SESSION['cliente_id']) && empty($_SESSION['empleado_id']) && empty($_SESSION['admin'])) {
         lib_out(401, ['success' => false, 'message' => 'Inicie sesión para continuar.']);
     }
     return (int)($_SESSION['cliente_id'] ?? 0);
@@ -64,9 +64,9 @@ function lib_contact_message(PDO $db): array
         throw new InvalidArgumentException('Indique nombre, correo y mensaje válidos.');
     }
     if (mb_strlen($name) > 120 || mb_strlen($message) > 1000) throw new InvalidArgumentException('El mensaje excede el límite permitido.');
-    $q = $db->prepare('INSERT INTO MensajeContacto(Mensaje_Nombre,Mensaje_Correo,Mensaje_Texto) VALUES(?,?,?)');
+    $q = $db->prepare('INSERT INTO MensajeContacto(Mensaje_Nombre,Mensaje_Correo,Mensaje_Texto) OUTPUT INSERTED.Mensaje_ID VALUES(?,?,?)');
     $q->execute([$name, $email, $message]);
-    return ['id' => (int)$db->query('SELECT SCOPE_IDENTITY()')->fetchColumn()];
+    return ['id' => (int)$q->fetchColumn()];
 }
 
 function lib_requests(PDO $db, string $method): array

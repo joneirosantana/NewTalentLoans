@@ -116,6 +116,11 @@ try {
         ApiSupport::out(200, ['success' => true, 'datos' => lib_dashboard($db, $userId)]);
     }
 
+    if ($resource === 'empleados' && $method === 'GET') {
+        ApiSupport::requireUser();
+        ApiSupport::out(200, ['success' => true, 'datos' => EmployeeService::list($db)]);
+    }
+
     if ($resource === 'empleados-pendientes' && $method === 'GET') {
         ApiSupport::requireUser();
         ApiSupport::out(200, ['success' => true, 'datos' => EmployeeService::pending($db)]);
@@ -124,6 +129,11 @@ try {
     if ($resource === 'asignar-rol-empleado' && $method === 'POST') {
         ApiSupport::requireUser();
         ApiSupport::out(200, ['success' => true, 'resultado' => EmployeeService::assignRole($db)]);
+    }
+
+    if ($resource === 'cambiar-rol-empleado' && $method === 'POST') {
+        ApiSupport::requireUser();
+        ApiSupport::out(200, ['success' => true, 'resultado' => EmployeeService::changeRole($db), 'message' => 'Rol y departamento actualizados.']);
     }
 
     if (in_array($resource, ['mis-prestamos', 'mis-cuotas'], true) && $method === 'GET') {
@@ -160,6 +170,9 @@ try {
     }
 
     if ($resource === 'solicitudes') {
+        if (ApiSupport::readOnlyCompany()) {
+            ApiSupport::out(403, ['success' => false, 'message' => 'Este perfil solo puede consultar resultados empresariales.']);
+        }
         ApiSupport::out(200, [
             'success' => true,
             'datos' => lib_requests($db, $method),
@@ -180,7 +193,14 @@ try {
         ApiSupport::out(403, ['success' => false, 'message' => 'Esta operación requiere un rol de empleado autorizado.']);
     }
 
+    if ($resource === 'clientes' && $method === 'POST' && !ApiSupport::admin()) {
+        ApiSupport::out(403, ['success' => false, 'message' => 'RRHH administra empleados. Solo el administrador puede crear clientes desde este panel.']);
+    }
+
     if ($resource === 'resolver-solicitud' && $method === 'POST') {
+        if (!ApiSupport::role('Administrador', 'Solicitudes', 'Gerente')) {
+            ApiSupport::out(403, ['success' => false, 'message' => 'Solo el encargado de solicitudes, gerencia o el administrador puede aprobar o rechazar préstamos.']);
+        }
         if (!$id) {
             throw new InvalidArgumentException('Indique la solicitud.');
         }
@@ -199,6 +219,9 @@ try {
     }
 
     if ($resource === 'registrar-desembolso' && $method === 'POST') {
+        if (!ApiSupport::role('Administrador', 'Contable', 'Gerente')) {
+            ApiSupport::out(403, ['success' => false, 'message' => 'Solo Contabilidad, gerencia o el administrador puede registrar desembolsos.']);
+        }
         $data = ApiSupport::input();
         $result = Prestamo::desembolsar($db, [
             (int)($data['prestamoId'] ?? 0),
@@ -212,6 +235,9 @@ try {
     }
 
     if ($resource === 'revertir-pago' && $method === 'POST') {
+        if (!ApiSupport::role('Administrador', 'Contable', 'Gerente')) {
+            ApiSupport::out(403, ['success' => false, 'message' => 'Solo Contabilidad, gerencia o el administrador puede revertir pagos.']);
+        }
         $data = ApiSupport::input();
         Pago::revertir($db, [
             (int)($data['pagoId'] ?? 0),
@@ -223,6 +249,9 @@ try {
     }
 
     if ($resource === 'revertir-desembolso' && $method === 'POST') {
+        if (!ApiSupport::role('Administrador', 'Contable', 'Gerente')) {
+            ApiSupport::out(403, ['success' => false, 'message' => 'Solo Contabilidad, gerencia o el administrador puede revertir desembolsos.']);
+        }
         $data = ApiSupport::input();
         Prestamo::revertirDesembolso($db, [
             (int)($data['desembolsoId'] ?? 0),
