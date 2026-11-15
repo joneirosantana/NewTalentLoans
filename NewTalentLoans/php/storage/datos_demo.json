@@ -1,0 +1,431 @@
+{
+    "secuencias": {
+        "Solicitud": 6,
+        "Prestamo": 3,
+        "Cuota": 1,
+        "Pago": 1,
+        "TipoPrestamo": 3,
+        "EstadoPrestamo": 6,
+        "MetodoPago": 3,
+        "Garante": 2,
+        "Facturacion": 1,
+        "Pais": 5,
+        "Provincia": 6,
+        "Ciudad": 6,
+        "Direccion": 7,
+        "Acceso": 7,
+        "Usuario": 7,
+        "Telefono": 7,
+        "Correo": 7
+    },
+    "Solicitud": [
+        {
+            "Solicitud_UsuarioId": 2,
+            "Solicitud_Fecha": "2026-10-26",
+            "Solicitud_Monto": "1000000",
+            "Solicitud_Plazo": "12",
+            "Solicitud_Motivo": "superacion personal",
+            "Solicitud_Estado": "Aprobada",
+            "Solicitud_ID": 1
+        },
+        {
+            "Solicitud_UsuarioId": 3,
+            "Solicitud_Fecha": "2026-10-26",
+            "Solicitud_Monto": "1000000",
+            "Solicitud_Plazo": "18",
+            "Solicitud_Motivo": "superacion personal",
+            "Solicitud_Estado": "Aprobada",
+            "Solicitud_TipoPrestamoId": "2",
+            "Solicitud_MetodoPagoId": "2",
+            "Solicitud_GaranteNombre": "Samuel",
+            "Solicitud_GaranteCedula": "401231313131",
+            "Solicitud_GaranteTelefono": "8093332222",
+            "Solicitud_ID": 2
+        },
+        {
+            "Solicitud_UsuarioId": 5,
+            "Solicitud_Fecha": "2026-11-02",
+            "Solicitud_Monto": "10000",
+            "Solicitud_Plazo": "4",
+            "Solicitud_Motivo": "por si fallo, el me ayudara.",
+            "Solicitud_Estado": "Pendiente",
+            "Solicitud_TipoPrestamoId": "1",
+            "Solicitud_MetodoPagoId": "2",
+            "Solicitud_GaranteNombre": "Manuel Mayrele",
+            "Solicitud_GaranteCedula": "402-0012344-4",
+            "Solicitud_GaranteTelefono": "829-457-7831",
+            "Solicitud_ID": 3
+        },
+        {
+            "Solicitud_UsuarioId": 5,
+            "Solicitud_Fecha": "2026-11-02",
+            "Solicitud_Monto": "5000",
+            "Solicitud_Plazo": "1",
+            "Solicitud_Motivo": "para remodelar el local",
+            "Solicitud_Estado": "Pendiente",
+            "Solicitud_TipoPrestamoId": "2",
+            "Solicitud_MetodoPagoId": "1",
+            "Solicitud_GaranteNombre": "",
+            "Solicitud_GaranteCedula": "",
+            "Solicitud_GaranteTelefono": "",
+            "Solicitud_ID": 4
+        },
+        {
+            "Solicitud_UsuarioId": 6,
+            "Solicitud_Fecha": "2026-11-02",
+            "Solicitud_Monto": "5000",
+            "Solicitud_Plazo": "2",
+            "Solicitud_Motivo": "Motivo",
+            "Solicitud_Estado": "Pendiente",
+            "Solicitud_TipoPrestamoId": "2",
+            "Solicitud_MetodoPagoId": "2",
+            "Solicitud_GaranteNombre": "Enrique",
+            "Solicitud_GaranteCedula": "402-0012344-4",
+            "Solicitud_GaranteTelefono": "829-457-7831",
+            "Solicitud_ID": 5
+        }
+    ],
+    "Prestamo": [
+        {
+            "Prestamo_SolicitudId": "1",
+            "Prestamo_TipoPrestamoId": "1",
+            "Prestamo_EstadoPrestamoId": 4,
+            "Prestamo_ID": 1
+        },
+        {
+            "Prestamo_SolicitudId": "2",
+            "Prestamo_TipoPrestamoId": "2",
+            "Prestamo_EstadoPrestamoId": 4,
+            "Prestamo_Monto": 1000000,
+            "Prestamo_Tasa": 15,
+            "Prestamo_Plazo": 18,
+            "Prestamo_Saldo": 1122926.1707730065,
+            "Prestamo_ID": 2
+        }
+    ],
+    "Cuota": [],
+    "Pago": [],
+    "TipoPrestamo": [
+        {
+            "TipoPrestamo_ID": 1,
+            "TipoPrestamo_Nombre": "Personal",
+            "TipoPrestamo_TasaBase": 12
+        },
+        {
+            "TipoPrestamo_ID": 2,
+            "TipoPrestamo_Nombre": "Comercial",
+            "TipoPrestamo_TasaBase": 15
+        }
+    ],
+    "EstadoPrestamo": [
+        {
+            "EstadoPrestamo_ID": 1,
+            "EstadoPrestamo_Nombre": "Pendiente"
+        },
+        {
+            "EstadoPrestamo_ID": 2,
+            "EstadoPrestamo_Nombre": "Aprobado"
+        },
+        {
+            "EstadoPrestamo_ID": 3,
+            "EstadoPrestamo_Nombre": "Rechazado"
+        },
+        {
+            "EstadoPrestamo_ID": 4,
+            "EstadoPrestamo_Nombre": "Activo"
+        },
+        {
+            "EstadoPrestamo_ID": 5,
+            "EstadoPrestamo_Nombre": "Finalizado"
+        }
+    ],
+    "MetodoPago": [
+        {
+            "MetodoPago_ID": 1,
+            "MetodoPago_Nombre": "Efectivo",
+            "MetodoPago_Descripcion": "Pago en efectivo"
+        },
+        {
+            "MetodoPago_ID": 2,
+            "MetodoPago_Nombre": "Transferencia",
+            "MetodoPago_Descripcion": "Transferencia bancaria"
+        }
+    ],
+    "Garante": [
+        {
+            "Garante_ID": 1,
+            "Garante_PrestamoId": 2,
+            "Garante_Nombre": "Samuel",
+            "Garante_Cedula": "401231313131",
+            "Garante_Telefono": "8093332222"
+        }
+    ],
+    "Facturacion": [],
+    "Pais": [
+        {
+            "Pais_ID": 1,
+            "Pais_Nombre": "República Dominicana"
+        },
+        {
+            "Pais_Nombre": "Republica Dominicana",
+            "Pais_ID": 2
+        },
+        {
+            "Pais_Nombre": "Rep Dom",
+            "Pais_ID": 3
+        },
+        {
+            "Pais_Nombre": "Rep. Dom",
+            "Pais_ID": 4
+        }
+    ],
+    "Provincia": [
+        {
+            "Provincia_ID": 1,
+            "Provincia_PaisId": 1,
+            "Provincia_Nombre": "Distrito Nacional"
+        },
+        {
+            "Provincia_Nombre": "San Pedro de Macoris",
+            "Provincia_PaisId": 2,
+            "Provincia_ID": 2
+        },
+        {
+            "Provincia_Nombre": "San Pedro",
+            "Provincia_PaisId": 3,
+            "Provincia_ID": 3
+        },
+        {
+            "Provincia_Nombre": "Hato Mayor",
+            "Provincia_PaisId": 2,
+            "Provincia_ID": 4
+        },
+        {
+            "Provincia_Nombre": "Hato Mayor",
+            "Provincia_PaisId": 4,
+            "Provincia_ID": 5
+        }
+    ],
+    "Ciudad": [
+        {
+            "Ciudad_ID": 1,
+            "Ciudad_ProvinciaId": 1,
+            "Ciudad_Nombre": "Santo Domingo"
+        },
+        {
+            "Ciudad_Nombre": "San Pedro de Macoris",
+            "Ciudad_ProvinciaId": 2,
+            "Ciudad_ID": 2
+        },
+        {
+            "Ciudad_Nombre": "San Pedro",
+            "Ciudad_ProvinciaId": 3,
+            "Ciudad_ID": 3
+        },
+        {
+            "Ciudad_Nombre": "Hato Mayor del Rey",
+            "Ciudad_ProvinciaId": 4,
+            "Ciudad_ID": 4
+        },
+        {
+            "Ciudad_Nombre": "Hato Mayor del Rey",
+            "Ciudad_ProvinciaId": 5,
+            "Ciudad_ID": 5
+        }
+    ],
+    "Direccion": [
+        {
+            "Direccion_ID": 1,
+            "Direccion_CiudadId": 1,
+            "Direccion_Descripcion": "Oficina de demostración"
+        },
+        {
+            "Direccion_CiudadId": 2,
+            "Direccion_Descripcion": "Juan Pablo Duarte, San Pedro de Macoris, San Pedro de Macoris",
+            "Direccion_ID": 2
+        },
+        {
+            "Direccion_CiudadId": 3,
+            "Direccion_Descripcion": "Juan Pablo Duarte, San Pedro de Macoris, San Pedro de Macoris",
+            "Direccion_ID": 3
+        },
+        {
+            "Direccion_CiudadId": 4,
+            "Direccion_Descripcion": "mi casa",
+            "Direccion_ID": 4
+        },
+        {
+            "Direccion_CiudadId": 5,
+            "Direccion_Descripcion": "mi casa",
+            "Direccion_ID": 5
+        },
+        {
+            "Direccion_CiudadId": 5,
+            "Direccion_Descripcion": "mi casa",
+            "Direccion_ID": 6
+        }
+    ],
+    "Acceso": [
+        {
+            "Acceso_ID": 1,
+            "Acceso_RolId": 1,
+            "Acceso_Correo": "admin@newtalentloans.local",
+            "Acceso_ContrasenaHash": "$2y$10$G\/bSXxAAxwv3xCWAb\/bXfuH8.CWgZdrQo3OmjkW6nk9jVI4z6h9KO",
+            "Acceso_Activo": 1
+        },
+        {
+            "Acceso_RolId": 2,
+            "Acceso_Correo": "acosta@gmail.com",
+            "Acceso_ContrasenaHash": "$2y$10$hn7ENVZR1uNofIkQ09SULeu8\/15bcUuDd0B6R6AlKWq9U1InrrESG",
+            "Acceso_Activo": 1,
+            "Acceso_ID": 2
+        },
+        {
+            "Acceso_RolId": 2,
+            "Acceso_Correo": "ash@gmail.com",
+            "Acceso_ContrasenaHash": "$2y$10$Rk.n3CZAdf9Irdi00sPqhO4u.X7YG9djgCHg6u9HfvnKgDWzaBTLy",
+            "Acceso_Activo": 1,
+            "Acceso_ID": 3
+        },
+        {
+            "Acceso_RolId": 2,
+            "Acceso_Correo": "laparadetumother@gmail.com",
+            "Acceso_ContrasenaHash": "$2y$10$tt7oufRYrpcbxErcPqH\/g.MwkcBFniJpFHc7b4RYQsVExsd48a3zC",
+            "Acceso_Activo": 1,
+            "Acceso_ID": 4
+        },
+        {
+            "Acceso_RolId": 2,
+            "Acceso_Correo": "amauris@gmail.com",
+            "Acceso_ContrasenaHash": "$2y$10$u7aXbrtVnX9FjBfUfrCkHe3bADikM2OVcQsMnBpgWNcdh145xaMoa",
+            "Acceso_Activo": 1,
+            "Acceso_ID": 5
+        },
+        {
+            "Acceso_RolId": 2,
+            "Acceso_Correo": "jonesantana@gmail.com",
+            "Acceso_ContrasenaHash": "$2y$10$9DLzf3tolOttWd7ThnHRSeb1BG0G3YGR51mI\/0kX.\/PVR2ZJZmkqm",
+            "Acceso_Activo": 1,
+            "Acceso_ID": 6
+        }
+    ],
+    "Usuario": [
+        {
+            "Usuario_ID": 1,
+            "Usuario_DireccionId": 1,
+            "Usuario_AccesoId": 1,
+            "Usuario_Nombre": "Administrador",
+            "Usuario_Apellido": "Demo",
+            "Usuario_Cedula": "DEMO-ADMIN"
+        },
+        {
+            "Usuario_DireccionId": 2,
+            "Usuario_AccesoId": 2,
+            "Usuario_Nombre": "henry",
+            "Usuario_Apellido": "herrera",
+            "Usuario_Cedula": "21312313123",
+            "Usuario_ID": 2,
+            "Usuario_Sueldo": 500000
+        },
+        {
+            "Usuario_DireccionId": 3,
+            "Usuario_AccesoId": 3,
+            "Usuario_Nombre": "ash",
+            "Usuario_Apellido": "r",
+            "Usuario_Cedula": "40211093733",
+            "Usuario_Sueldo": 100000,
+            "Usuario_ID": 3
+        },
+        {
+            "Usuario_DireccionId": 4,
+            "Usuario_AccesoId": 4,
+            "Usuario_Nombre": "Pancracio",
+            "Usuario_Apellido": "Madera",
+            "Usuario_Cedula": "402-0000113-0",
+            "Usuario_Sueldo": 15000,
+            "Usuario_ID": 4
+        },
+        {
+            "Usuario_DireccionId": 5,
+            "Usuario_AccesoId": 5,
+            "Usuario_Nombre": "Pancracio Emmanuel",
+            "Usuario_Apellido": "Nuñez Espinal",
+            "Usuario_Cedula": "402-2492551-7",
+            "Usuario_Sueldo": 7000,
+            "Usuario_ID": 5
+        },
+        {
+            "Usuario_DireccionId": 6,
+            "Usuario_AccesoId": 6,
+            "Usuario_Nombre": "Joendy",
+            "Usuario_Apellido": "Santana",
+            "Usuario_Cedula": "402-2492551-7",
+            "Usuario_Sueldo": 4000,
+            "Usuario_ID": 6
+        }
+    ],
+    "Telefono": [
+        {
+            "Telefono_ID": 1,
+            "Telefono_UsuarioId": 1,
+            "Telefono_Numero": "0000000000"
+        },
+        {
+            "Telefono_UsuarioId": 2,
+            "Telefono_Numero": "8091112222",
+            "Telefono_ID": 2
+        },
+        {
+            "Telefono_UsuarioId": 3,
+            "Telefono_Numero": "8091112222",
+            "Telefono_ID": 3
+        },
+        {
+            "Telefono_UsuarioId": 4,
+            "Telefono_Numero": "8295547899",
+            "Telefono_ID": 4
+        },
+        {
+            "Telefono_UsuarioId": 5,
+            "Telefono_Numero": "8295547899",
+            "Telefono_ID": 5
+        },
+        {
+            "Telefono_UsuarioId": 6,
+            "Telefono_Numero": "8295547899",
+            "Telefono_ID": 6
+        }
+    ],
+    "Correo": [
+        {
+            "Correo_ID": 1,
+            "Correo_UsuarioId": 1,
+            "Correo_Direccion": "admin@newtalentloans.local"
+        },
+        {
+            "Correo_UsuarioId": 2,
+            "Correo_Direccion": "acosta@gmail.com",
+            "Correo_ID": 2
+        },
+        {
+            "Correo_UsuarioId": 3,
+            "Correo_Direccion": "ash@gmail.com",
+            "Correo_ID": 3
+        },
+        {
+            "Correo_UsuarioId": 4,
+            "Correo_Direccion": "laparadetumother@gmail.com",
+            "Correo_ID": 4
+        },
+        {
+            "Correo_UsuarioId": 5,
+            "Correo_Direccion": "amauris@gmail.com",
+            "Correo_ID": 5
+        },
+        {
+            "Correo_UsuarioId": 6,
+            "Correo_Direccion": "jonesantana@gmail.com",
+            "Correo_ID": 6
+        }
+    ]
+}
