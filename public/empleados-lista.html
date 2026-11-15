@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Empleados | New Talent Loans</title>
+    <link rel="stylesheet" href="css/dashboard.css?v=5">
+    <script src="scripts/api-client.js"></script>
+    <script src="scripts/empleadosLista.js?v=1" defer></script>
+</head>
+<body data-access="staff">
+    <aside class="sidebar"><div class="brand">NTL<span>Recursos humanos</span></div>
+        <nav><a href="empleados.html">Resumen</a><a class="active" href="empleados-lista.html">Empleados</a><a href="empleados-pendientes.html">Pendientes</a><a href="clientes.html">Clientes</a></nav>
+        <button id="logout" type="button">Cerrar sesión</button>
+    </aside>
+    <main><header><div><small>RRHH</small><h1>Empleados</h1></div><span>Personal autorizado</span></header>
+        <section class="panel"><h2>Lista de empleados</h2><p id="message" class="muted">Cargando información…</p><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Cédula</th><th>Departamento</th><th>Cargo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="rows"><tr><td colspan="8">Cargando…</td></tr></tbody></table></div></section>
+    </main>
+    <script src="scripts/access.js?v=5" defer></script>
+</body>
+</html>

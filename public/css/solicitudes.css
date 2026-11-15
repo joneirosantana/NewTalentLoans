@@ -1,29 +1,1 @@
-* { box-sizing: border-box; }
-body { margin: 0; background: #f4f6f9; color: #263238; font-family: Montserrat, Arial, sans-serif; }
-.encabezado { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 5%; background: #087c42; color: white; }
-.encabezado a { color: white; text-decoration: none; font-weight: 700; }
-.encabezado nav { display: flex; gap: 20px; }
-.contenido { width: min(1100px, 92%); margin: 32px auto; display: grid; gap: 24px; }
-.tarjeta { background: white; padding: 28px; border-radius: 14px; box-shadow: 0 5px 20px #20304012; }
-h1, h2 { margin-top: 0; color: #087c42; }
-form { max-width: 620px; display: grid; gap: 10px; }
-label { margin-top: 8px; font-weight: 600; }
-input, textarea { width: 100%; padding: 12px; border: 1px solid #9aa5ad; border-radius: 6px; font: inherit; }
-button { justify-self: start; margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 6px; color: white; background: #07954e; font: inherit; font-weight: 700; cursor: pointer; }
-button:disabled { opacity: .6; cursor: wait; }
-#mensaje { min-height: 1.5em; }
-.tabla-contenedor { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 620px; }
-th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e7ea; }
-th { background: #eef6f1; }
-@media (max-width: 640px) { .encabezado { flex-wrap: wrap; } .contenido { margin: 18px auto; } .tarjeta { padding: 20px; } }
-select { width: 100%; padding: 12px; border: 1px solid #9aa5ad; border-radius: 6px; font: inherit; background: white; }.acciones-formulario { display: flex; flex-wrap: wrap; gap: 10px; }
-button.secundario { color: #087c42; background: #e7f4ec; border: 1px solid #087c42; }
-.grupo-garante, .proyeccion, .resumen-prestamo { margin-top: 14px; padding: 16px; border-radius: 8px; background: #f0f7f2; }
-.grupo-garante { border-left: 4px solid #d18b00; }
-.grupo-garante h3 { margin: 0; }.contacto { display: inline-block; margin: 14px 18px 0 0; color: #087c42; font-weight: 700; }
-.dato-sueldo { font-weight: 700; }
-[hidden] { display: none !important; }
-
-.datos-contacto { padding: 10px 0; }
-.datos-contacto .contacto { margin-top: 4px; }
+.solicitud-panel{max-width:1050px}.form-solicitud{max-width:920px;display:grid;gap:18px}.form-solicitud label{display:grid;gap:8px;font-weight:700;color:var(--ink)}.form-solicitud input,.form-solicitud select,.form-solicitud textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}.form-solicitud input:focus,.form-solicitud select:focus,.form-solicitud textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #00963f20}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.acciones-formulario{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}.acciones-formulario button,.link-boton{border:0;border-radius:10px;padding:12px 18px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 5px 14px #00963f22}.acciones-formulario button:hover,.link-boton:hover{background:var(--green-dark)}.acciones-formulario button.secundario,.link-boton.secundario{background:var(--green-soft);color:var(--green-dark);border:1px solid #9ed4af;box-shadow:none}.grupo-garante,.proyeccion,.resumen-prestamo{padding:18px;border-radius:12px;background:#f3f7fb;border:1px solid var(--line)}.grupo-garante{border-left:4px solid #d18b00}.grupo-garante h3{margin:0 0 8px;color:var(--navy)}.dato-sueldo{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--green-soft);color:var(--navy);font-weight:700}.mensaje{min-height:22px;font-weight:600;color:var(--green-dark)}#panelPrestamoActivo{border-top:4px solid var(--green)}#panelPrestamoActivo h2{margin-bottom:10px}.proyeccion{background:var(--green-soft);color:var(--navy);line-height:1.7}.table-wrap{border-radius:12px}.table-wrap table tbody tr:hover{background:#f7fcf8}[hidden]{display:none!important}@media(max-width:700px){.form-grid{grid-template-columns:1fr}.acciones-formulario button{width:100%}}

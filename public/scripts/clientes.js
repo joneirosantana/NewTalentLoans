@@ -9,6 +9,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var clienteId = document.getElementById('clienteId');
     var modo = 'nuevo';
     var accionModal = null;
+    var estadoClientes = document.getElementById('estadoClientes');
+
+    NTLApi.fetch('/?recurso=identidad').then(function (respuesta) { return respuesta.json(); }).then(function (identidad) {
+        if (!identidad.usuario || !identidad.usuario.esAdministrador) {
+            document.getElementById('btnNuevoCliente').hidden = true;
+        }
+    }).catch(function () { document.getElementById('btnNuevoCliente').hidden = true; });
 
     function mostrarMensaje(titulo, mensaje, accion) {
         modalTitulo.textContent = titulo;
@@ -32,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     async function peticion(url, opciones) {
-        var respuesta = await fetch(url, opciones || {});
+        var respuesta = await NTLApi.fetch(url, opciones || {});
         var datos = await respuesta.json();
         if (!respuesta.ok || !datos.success) throw new Error(datos.message || 'No se pudo completar la operación.');
         return datos;
@@ -82,15 +89,20 @@ document.addEventListener('DOMContentLoaded', function () {
     async function cargarClientes() {
         tbody.innerHTML = '<tr><td colspan="6" class="tabla-vacia">Cargando clientes...</td></tr>';
         try {
-            var resultado = await peticion('api/?recurso=clientes');
+            var resultado = await peticion('/?recurso=clientes');
             renderizarClientes(resultado.datos || []);
+            if (estadoClientes) estadoClientes.textContent = 'Información actualizada.';
         } catch (error) {
             tbody.innerHTML = '<tr><td colspan="6" class="tabla-vacia">' + error.message + '</td></tr>';
+            if (estadoClientes) estadoClientes.textContent = error.message;
         }
     }
 
     function renderizarClientes(clientes) {
         tbody.innerHTML = '';
+        var total = document.getElementById('totalClientes'), activos = document.getElementById('activosClientes');
+        if (total) total.textContent = clientes.length;
+        if (activos) activos.textContent = clientes.filter(function (cliente) { return cliente.activo !== false && cliente.Acceso_Activo !== 0; }).length;
         if (clientes.length === 0) {
             tbody.innerHTML = '<tr><td colspan="6" class="tabla-vacia">No hay clientes activos registrados.</td></tr>';
             return;
@@ -125,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function editarCliente(id) {
         try {
-            var respuesta = await peticion('api/?recurso=clientes&id=' + encodeURIComponent(id));
+            var respuesta = await peticion('/?recurso=clientes&id=' + encodeURIComponent(id));
             abrirFormulario('editar', respuesta.cliente);
         } catch (error) {
             mostrarMensaje('No se pudo abrir el cliente', error.message);
@@ -135,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function desactivarCliente(id) {
         mostrarMensaje('Desactivar cliente', 'La cuenta se desactivará y dejará de aparecer en la lista. ¿Desea continuar?', async function () {
             try {
-                await peticion('api/?recurso=clientes&id=' + encodeURIComponent(id), { method: 'DELETE' });
+                await peticion('/?recurso=clientes&id=' + encodeURIComponent(id), { method: 'DELETE' });
                 await cargarClientes();
                 mostrarMensaje('Cuenta desactivada', 'El cliente ya no podrá iniciar sesión.');
             } catch (error) {
@@ -173,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
             datos.ciudad = document.getElementById('ciudad').value.trim();
             datos.contrasena = document.getElementById('contrasenaCliente').value;
         }
-        var url = creando ? 'api/?recurso=clientes' : 'api/?recurso=clientes&id=' + encodeURIComponent(clienteId.value);
+        var url = creando ? '/?recurso=clientes' : '/?recurso=clientes&id=' + encodeURIComponent(clienteId.value);
         var metodo = creando ? 'POST' : 'PUT';
         try {
             document.getElementById('btnGuardarCliente').disabled = true;
@@ -192,11 +204,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var sidebar = document.querySelector('.sidebar');
     if (menuToggle && sidebar) menuToggle.addEventListener('click', function () { sidebar.classList.toggle('open'); });
 
-    var logoutLink = document.querySelector('.logout-link');
+    var logoutLink = document.querySelector('.logout-link') || document.getElementById('logout');
     if (logoutLink) logoutLink.addEventListener('click', function (evento) {
         evento.preventDefault();
         mostrarMensaje('Cerrar sesión', '¿Desea cerrar su sesión?', function () {
-            fetch('api/?recurso=cerrar-sesion', { method: 'POST', keepalive: true });
+            NTLApi.fetch('/?recurso=cerrar-sesion', { method: 'POST', keepalive: true });
             localStorage.removeItem('usuario');
             window.location.href = 'sesion-cerrada.html';
         });
